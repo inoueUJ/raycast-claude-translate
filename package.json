@@ -1,0 +1,55 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "claude-tools",
+  "title": "Claude Tools",
+  "description": "選択したテキストを Claude API で翻訳する個人用ツール",
+  "icon": "icon.png",
+  "author": "inoway",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "translate",
+      "title": "Translate Selection",
+      "subtitle": "Claude",
+      "description": "選択中のテキストを翻訳します（日本語→英語 / それ以外→日本語）",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "apiKey",
+      "title": "Anthropic API Key",
+      "description": "Claude Console で発行した API キー（sk-ant-...）",
+      "type": "password",
+      "required": true,
+      "placeholder": "sk-ant-..."
+    },
+    {
+      "name": "model",
+      "title": "Model",
+      "description": "使用するモデルの ID",
+      "type": "textfield",
+      "required": false,
+      "default": "claude-haiku-5-5"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.14.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "typescript": "^5.8.0"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "typecheck": "tsc --noEmit"
+  }
+}
